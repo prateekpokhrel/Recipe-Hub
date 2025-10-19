@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recipe Hub</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="icon/png" href="website icon.png" />
+</head>
+<body>
+
+<header>
+<a href="index.html" class="site-title-link">
+  <h1 class="site-title">Recipe Hub</h1>
+</a>
+
+
+  <input type="search" id="searchInput" aria-label="Search recipes" placeholder="Search recipes..." autocomplete="off" />
+</header>
+
+<main class="container" role="main">
+  <section aria-labelledby="recentTitle">
+    <h2 class="section-title" id="recentTitle">Recent Recipes</h2>
+    <div id="recentRecipes" role="list" aria-label="Recent recipes"></div>
+  </section>
+
+  <section id="reviews" aria-labelledby="reviewsTitle" tabindex="0">
+    <h2 class="section-title" id="reviewsTitle">What Our Customers Say</h2>
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Jamie L profile photo" class="review-img" />
+      <blockquote class="review">
+        “This site has made cooking so much fun and easy! Love the step-by-step mode.”
+        <strong>- Jamie L.</strong>
+      </blockquote>
+    </div>
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="Aria M profile photo" class="review-img" />
+      <blockquote class="review">
+        “Amazing recipes and a very clean, easy-to-use design. My go-to recipe site now!”
+        <strong>- Aria M.</strong>
+      </blockquote>
+    </div>
+
+    <div class="review-card">
+      <img src="https://randomuser.me/api/portraits/men/33.jpg" alt="David K profile photo" class="review-img" />
+      <blockquote class="review">
+        “The search bar finds everything instantly, and the recipe details are perfect.”
+        <strong>- David K.</strong>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="aboutUs" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">About Us</h2>
+    <p>Welcome to <strong>Recipe Hub</strong>! We're passionate about sharing delicious, easy-to-follow recipes to help you create wonderful meals at home. Whether you're a beginner or a seasoned cook, we have something for everyone. Happy cooking!</p>
+  </section>
+</main>
+
+<!-- Modal popup for recipe details -->
+<div id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle" tabindex="-1">
+  <div id="modalContent">
+    <button id="modalCloseBtn" aria-label="Close recipe details">&times;</button>
+    <h2 id="modalRecipeTitle"></h2>
+    <img id="modalRecipeImage" alt="" />
+    <div id="modalInfo">
+      <div id="modalRecipeTime"></div>
+      <div id="modalRecipeServings"></div>
+    </div>
+
+    <div id="modalTabs" role="tablist" aria-label="Recipe details tabs">
+      <button id="tabIngredients" role="tab" aria-selected="true" aria-controls="modalIngredients" class="active">Ingredients</button>
+      <button id="tabSteps" role="tab" aria-selected="false" aria-controls="modalSteps">Steps</button>
+    </div>
+
+    <section id="modalIngredients" role="tabpanel" tabindex="0" aria-labelledby="tabIngredients">
+      <ul id="ingredientsList"></ul>
+    </section>
+
+    <section id="modalSteps" role="tabpanel" tabindex="0" aria-labelledby="tabSteps" hidden>
+      <ol id="stepsList"></ol>
+    </section>
+
+    <button id="startCookingBtn" class="start-btn">Start Cooking</button>
+
+    <div id="stepByStep" hidden>
+      <div id="currentStepText"></div>
+      <div id="progressBarContainer">
+        <div id="progressBar"></div>
+      </div>
+      <div id="stepControls">
+        <button id="prevStepBtn" disabled>Previous</button>
+        <button id="nextStepBtn">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      
+      <!-- Left: Branding -->
+      <div class="footer-brand">
+        <h4 style="color: #e5483d">Recipe Hub</h4>
+        <p>&copy; <span id="year"></span> Recipe Hub. All rights reserved.</p>
+      </div>
+
+      <!-- Right: Links -->
+      <div class="footer-links">
+        <a>Popular</a>
+        <a>New</a>
+        <a>Vegetarian</a>
+        <a>Terms</a>
+        <a>Privacy</a>
+      </div>
+
+    </div>
+  </div>
+</footer><footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      
+      <!-- Left: Branding -->
+      <div class="footer-brand">
+        <h4 style="color: #e5483d">Recipe Hub</h4>
+        <p>&copy; <span id="year"></span> Recipe Hub. All rights reserved.</p>
+      </div>
+
+      <!-- Right: Links -->
+      <div class="footer-links">
+        <a>Popular</a>
+        <a>New</a>
+        <a>Vegetarian</a>
+        <a>Terms</a>
+        <a>Privacy</a>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
